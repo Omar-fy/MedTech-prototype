@@ -1,0 +1,289 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kineo Quest</title>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--line:#2b1d18;--ink:#4a3328;--paper:#fbf1e3;--card:#fff8e8;--sand:#e9cfa8;--mint:#b8d6bc;--teal:#7fac9d;--fern:#4f7867;--gold:#f4c56b;--rose:#edaf92;--bg:#cdbf9f;--bg2:#c3b491;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a211c;--bg2:#241c18}}
+:root[data-theme="dark"]{--bg:#2a211c;--bg2:#241c18}
+*{box-sizing:border-box;image-rendering:pixelated}html,body{height:100%;margin:0}
+body{background:conic-gradient(var(--bg2) 25%,var(--bg) 0 50%,var(--bg2) 0 75%,var(--bg) 0) 0 0/16px 16px;font-family:'Pixelify Sans','Courier New',monospace;font-size:15px;color:var(--ink);display:flex;justify-content:center;align-items:center}
+h1,h2,h3{font-family:Silkscreen,'Courier New',monospace;color:var(--line);margin:0;font-weight:700;letter-spacing:.5px}h2{font-size:17px}h3{font-size:13px}
+small{font-size:13px;line-height:1.3;display:block}
+.phone{width:100%;max-width:390px;height:100%;max-height:820px;background:var(--paper);position:relative;overflow:hidden;display:flex;flex-direction:column;border:4px solid var(--line);box-shadow:8px 8px 0 var(--line)}
+@media(max-width:430px){.phone{max-height:none;border-width:0;box-shadow:none}}
+.scr{flex:1;overflow:auto;padding:14px 14px 10px;display:none}.scr.on{display:block}
+.pb{background:var(--card);border:3px solid var(--line);box-shadow:3px 3px 0 var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding-bottom:10px;border-bottom:3px solid var(--sand);gap:8px}
+.logo{display:flex;align-items:center;gap:6px;font:700 16px Silkscreen,monospace;color:var(--line)}.logo img{width:32px;height:32px}.logo b{color:var(--fern)}
+.coins{display:flex;align-items:center;gap:5px;background:var(--gold);border:3px solid var(--line);padding:3px 9px;font-weight:700;color:var(--line)}
+.stage{--s:2;position:relative;height:226px;overflow:hidden;background:#cfe6d4 center bottom/cover;border:3px solid var(--line);box-shadow:3px 3px 0 var(--line)}
+.stage>.moth,.stage>.rig{bottom:calc(var(--s,1)*-8px)}.stage:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0000 0 3px,#0000000d 3px 4px);pointer-events:none}
+.moth,.rig{position:absolute;left:50%;bottom:calc(var(--s,1)*-14px);width:96px;height:96px;transform:translateX(-50%) scale(var(--s,1));transform-origin:bottom center;background-repeat:no-repeat;filter:drop-shadow(1px 0 0 var(--line)) drop-shadow(-1px 0 0 var(--line)) drop-shadow(0 1px 0 var(--line)) drop-shadow(0 -1px 0 var(--line))}.rig img{position:absolute;inset:0;width:96px;height:96px}
+.bob{animation:bob 1s steps(2) infinite}@keyframes bob{50%{transform:translateX(-50%) translateY(-4px) scale(var(--s,1))}}
+.say{position:absolute;z-index:2;top:8px;left:8px;right:8px;background:var(--card);border:3px solid var(--line);padding:6px 10px;font-size:14px;color:var(--line)}
+.lvl{margin:16px 0 14px}.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.bar{height:18px;border:3px solid var(--line);background:var(--sand);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--fern) 0 8px,#2f5545 8px 10px);transition:width .5s steps(10)}
+.card{padding:10px 12px;margin-bottom:12px}
+.q{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.q:active,.btn:active,.chip:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
+.q strong{display:block;font-size:16px;color:var(--line)}.q.done{background:#dcead9}.q.done strong{text-decoration:line-through}
+.th{width:54px;height:54px;flex:none;background:var(--mint);border:3px solid var(--line);overflow:hidden}.th i{display:block;width:96px;height:96px;transform:scale(.5);transform-origin:0 0}
+.btn{background:var(--fern);color:#fff;border:3px solid var(--line);box-shadow:3px 3px 0 var(--line);padding:11px 14px;font:700 15px 'Pixelify Sans',monospace;width:100%;cursor:pointer}
+.btn.sec{background:var(--card);color:var(--line)}.btn.gold{background:var(--gold);color:var(--line)}.btn.sm{padding:6px 8px;font-size:13px}
+.btn:focus-visible,.q:focus-visible,.tab:focus-visible,.chip:focus-visible,input:focus-visible{outline:3px dashed var(--rose);outline-offset:3px}
+nav{display:flex;background:var(--sand);border-top:4px solid var(--line);padding:4px 2px calc(4px + env(safe-area-inset-bottom,0px))}
+.tab{flex:1;background:none;border:0;font:600 12px 'Pixelify Sans',monospace;color:var(--ink);padding:5px 0;cursor:pointer;display:grid;gap:2px;justify-items:center}.tab.on{color:var(--fern);background:var(--card);box-shadow:inset 0 3px 0 var(--fern)}
+.chips{display:flex;gap:8px;margin:10px 0 14px;flex-wrap:wrap}.chip{border:3px solid var(--line);background:var(--card);padding:4px 10px;font:600 13px 'Pixelify Sans',monospace;color:var(--line);cursor:pointer;box-shadow:3px 3px 0 var(--line)}
+.chip.on{background:var(--fern);color:#fff}
+.lb{display:flex;align-items:center;gap:10px;padding:8px 12px;margin-bottom:10px}.lb .n{width:28px;height:28px;background:var(--sand);border:3px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:13px}
+.lb .me{background:var(--gold)}.lb .s{margin-left:auto;font-weight:700;color:var(--line)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.it{text-align:center;padding:10px 8px}.rb{position:relative;height:112px;background:var(--mint);border:3px solid var(--line);overflow:hidden;margin-bottom:8px;display:block}.bt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bt .btn{margin-top:8px}.bt .btn:only-child{grid-column:1/3}.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 4px}.seg .chip{text-align:center;box-shadow:none}.pv{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}.it .btn{margin-top:8px;padding:6px;font-size:13px}
+.sess{position:absolute;inset:0;background:var(--paper);z-index:5;display:none;flex-direction:column;padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px))}.sess.on{display:flex}
+.sess .stage{height:300px;--s:3}
+.big{font:700 38px Silkscreen,monospace;color:var(--line);text-align:center;margin:16px 0 4px}.tip{text-align:center;margin-bottom:14px}
+.toast{position:absolute;left:14px;right:14px;bottom:72px;background:var(--line);color:var(--card);padding:9px 12px;border:3px solid var(--gold);opacity:0;transition:opacity .2s steps(3);pointer-events:none;z-index:9}.toast.on{opacity:1}
+.ob{position:absolute;inset:0;z-index:8;background:var(--paper);padding:22px 18px;overflow:auto}.ob.off{display:none}.opt{display:block;width:100%;text-align:left;margin-bottom:12px}
+input{width:100%;font:inherit;font-size:17px;padding:10px;border:3px solid var(--line);background:var(--card);color:var(--line);margin:14px 0 14px}
+.mapw{position:relative;border:3px solid var(--line);box-shadow:3px 3px 0 var(--line);margin-bottom:14px;touch-action:manipulation}
+.mapw canvas{display:block;width:100%;height:auto}.mapw .ov{position:absolute;inset:0;pointer-events:none}
+.lab{position:absolute;transform:translate(-50%,0);font:600 10px 'Pixelify Sans',monospace;background:#fff8e8e6;color:var(--line);padding:0 3px;white-space:nowrap;border:1px solid var(--line)}
+.rd{position:absolute;font:700 9px Silkscreen,monospace;color:#f5efe6;letter-spacing:1px;white-space:nowrap}
+.pin{position:absolute;transform:translate(-50%,-100%);width:20px;height:20px;background:var(--gold);border:3px solid var(--line);display:grid;place-items:center;font:700 11px Silkscreen,monospace;color:var(--line)}
+.pin:after{content:"";position:absolute;left:5px;top:14px;width:4px;height:6px;background:var(--line)}
+.pin.ok{background:#8fd18f}.pin.next{animation:pulse .8s steps(2) infinite}@keyframes pulse{50%{transform:translate(-50%,-125%)}}
+.me2{position:absolute;width:96px;height:96px;transform-origin:48px 82px;transform:translate(-48px,-82px) scale(.5);transition:left .1s linear,top .1s linear;background-repeat:no-repeat}
+[hidden]{display:none!important}a.btn{display:block;text-align:center;text-decoration:none}
+.q .s{margin-left:auto;font-weight:700;color:var(--line);white-space:nowrap;padding-left:6px}
+.ty{width:32px;height:32px;flex:none;border:3px solid var(--line);display:grid;place-items:center;font:700 14px Silkscreen,monospace;color:var(--line)}
+.pill{border:2px solid var(--line);padding:0 8px;font-size:12px;color:var(--line)}
+.navr{display:flex;align-items:center;gap:14px;margin:12px 0}.arw{display:grid;place-items:center;width:56px;height:56px;border:3px solid var(--line);background:var(--card);color:var(--fern);flex:none;transition:transform .3s steps(4)}
+.ap{position:absolute;transform:translate(-50%,-100%);width:20px;height:20px;border:3px solid var(--line);font:700 11px Silkscreen,monospace;color:var(--line);display:grid;place-items:center;padding:0;cursor:pointer;pointer-events:auto}.ap:after{content:"";position:absolute;left:50%;margin-left:-2px;top:100%;width:4px;height:5px;background:var(--line)}.ap.sel{width:26px;height:26px;border-color:#a8431f;z-index:2}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.mini .pb{padding:8px 4px;text-align:center}.mini b{display:block;font:700 14px Silkscreen,monospace;color:var(--line);margin-bottom:2px}.mini small{font-size:12px}
+.tag{display:inline-block;background:var(--gold);border:2px solid var(--line);padding:0 6px;font-size:11px;color:var(--line);margin-bottom:3px}
+@media(prefers-reduced-motion:reduce){.bob,.pin.next{animation:none}}
+</style></head><body>
+<div class="phone">
+ <div class="ob" id="ob"></div>
+ <section class="scr on" id="home" aria-label="Home"></section>
+ <section class="scr" id="map" aria-label="Campus map"></section>
+ <section class="scr" id="clubs" aria-label="Clubs"></section>
+ <section class="scr" id="rewards" aria-label="Shop"></section>
+ <section class="scr" id="prog" aria-label="Me"></section>
+ <div class="sess" id="sess"></div><div class="toast" id="toast" role="status"></div>
+ <nav id="nav"></nav>
+</div>
+<script>
+const CLIPS=__CLIPS__,IMG=__IMG__,WD=__WD__,C=96;
+const $=s=>document.querySelector(s);
+let S={xp:620,coins:600,visits:[],errands:0,done:[],name:'Alex',pref:'Walking',support:'Casual',club:'Football Society',lb:'xp',owned:[],eq:{},perks:[],cp:0,circ:0};
+try{const x=JSON.parse(localStorage.getItem('kq3')||'null');if(x){S=Object.assign(S,x);$('#ob').classList.add('off')}}catch(e){}
+const save=()=>{try{localStorage.setItem('kq3',JSON.stringify(S))}catch(e){}};
+const ico=r=>`<svg viewBox="0 0 8 8" width="24" height="24" shape-rendering="crispEdges" fill="currentColor">${r.map((s,y)=>[...s].map((c,x)=>c=='#'?`<rect x="${x}" y="${y}" width="1" height="1"/>`:'').join('')).join('')}</svg>`;
+const I={arrow:['...##...','..####..','.##..##.','##....##','...##...','...##...','...##...','...##...'],home:['...##...','..####..','.######.','########','.##..##.','.##..##.','.##..##.','.######.'],map:['..####..','.######.','.##..##.','.##..##.','.######.','..####..','...##...','...##...'],clubs:['########','#.####.#','#.####.#','.######.','..####..','...##...','...##...','..####..'],rewards:['..#..#..','...##...','########','##.##.##','########','##.##.##','##.##.##','########'],prog:['........','......##','....####','..######','..######','########','########','########'],coin:['..####..','.#....#.','#..##..#','#.####.#','#.####.#','#..##..#','.#....#.','..####..']};
+const coin=()=>`<span style="color:#b9822a;display:inline-flex">${ico(I.coin)}</span>`;
+const TABS=[['home','Home'],['map','Map'],['clubs','Clubs'],['rewards','Shop'],['prog','Me']];
+$('#nav').innerHTML=TABS.map(([k,t],i)=>`<button class="tab ${i?'':'on'}" data-t="${k}">${ico(I[k])}${t}</button>`).join('');
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab,.scr').forEach(e=>e.classList.remove('on'));t.classList.add('on');$('#'+t.dataset.t).classList.add('on')});
+const QUESTS=[{id:'walk',clip:'walk',t:'Walk Quest',s:'10 min · Active recovery',xp:80,tip:'Keep a comfortable pace. You should be able to hold a conversation.'},
+{id:'mob',clip:'side-stretch-left',t:'Mobility Quest',s:'5 min · Loosen & move',xp:60,tip:'Reach long and keep the hips square. Exhale as you lean.'},
+{id:'str',clip:'squat',t:'Strength Quest',s:'8 min · Build stability',xp:100,tip:'Lower with control, chest lifted, knees tracking over the toes.'},
+{id:'stre',clip:'toe-touch-seated',t:'Stretch Quest',s:'5 min · Release tension',xp:60,tip:'Keep the knees soft. Stretch to mild tension and stop if you feel pain.'}];
+const lvl=()=>({n:Math.floor(S.xp/800)+8,pct:(S.xp%800)/8});
+function play(el,id,hold){const c=CLIPS[id],rows=Math.ceil(c.n/c.cols);el.style.backgroundImage=`url(${c.src})`;el.style.backgroundSize=`${c.cols*C}px ${rows*C}px`;
+ let i=0,t=0,k=(el._k=(el._k||0)+1);const f=ts=>{if(el._k!==k||!el.isConnected)return;if(!t)t=ts;if(ts-t>=c.ms){t=ts;i++;if(i>=c.n)i=c.loop&&!hold?0:c.n-1}
+ el.style.backgroundPosition=`-${(i%c.cols)*C}px -${Math.floor(i/c.cols)*C}px`;requestAnimationFrame(f)};requestAnimationFrame(f)}
+const thumb=id=>{const c=CLIPS[id],f=Math.floor(c.n/2),rows=Math.ceil(c.n/c.cols);return `<div class="th"><i style="background:url(${c.src}) -${(f%8)*C}px -${Math.floor(f/8)*C}px/${c.cols*C}px ${rows*C}px"></i></div>`};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)};
+const G=new Date().getHours()<12?'Good morning':new Date().getHours()<18?'Good afternoon':'Good evening';
+function home(){const l=lvl(),d=S.done.length,n=S.name,REC={'Walking':'walk','Team sport':'str','Gym training':'str','Stretching & mobility':'stre'}[S.pref],mine=S.xp*14,rk=[...PEOPLE.map(p=>p[1]),mine].sort((x,y)=>y-x).indexOf(mine)+1,eb=badges().filter(b=>b[1]).pop();
+$('#home').innerHTML=`<div class="top"><div class="logo"><img src="${IMG.mark}" alt="">Kineo<b>Quest</b></div><span class="coins">${coin()}${S.coins}</span></div>
+<div class="stage" style="background-image:url(${IMG.stage})"><div class="say" id="say"></div>${Object.keys(S.eq).length?rig(S.eq,'bob'):'<div class="moth" id="hm"></div>'}</div>
+<div class="lvl"><div class="row"><h3>LV ${l.n} Recovery Explorer</h3><span>${S.xp%800}/800 Health XP</span></div><div class="bar"><i style="width:${l.pct}%"></i></div></div>
+<div class="mini"><div class="pb"><b>#${rk}</b><small>${S.club}</small></div><div class="pb"><b>${S.cp}/5</b><small>Campus Circuit</small></div><div class="pb"><b style="font-size:11px">${eb?eb[0]:'None yet'}</b><small>Latest badge</small></div></div>
+<div class="row" style="margin-bottom:10px"><h3>Today’s quests</h3><span>${d}/4 done</span></div>
+${QUESTS.map(q=>`<button class="pb card q ${S.done.includes(q.id)?'done':''}" data-q="${q.id}">${thumb(q.clip)}<span>${q.id===REC?'<span class="tag">Suggested for you</span>':''}<strong>${q.t}</strong><small>${q.s} · +${q.xp} XP</small></span></button>`).join('')}
+${S.support.includes('Physio')?'<div class="pb card"><h3>Physiotherapist plan</h3><small>No plan has been assigned yet. Exercises from your physiotherapist will appear here as extra quests.</small></div>':''}<small>There are no daily streaks. A missed day does not affect your progress.</small>`;
+$('#say').textContent=[G+', '+n+'. Choose any quest to begin.','One quest complete. Continue when ready.','Halfway through today’s plan.','One quest remaining.','Today’s plan is complete. Well done.'][d];
+const hm=$('#hm');if(hm)play(hm,d===4?'wave':'idle');
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>session(b.dataset.q))}
+function session(id){const q=QUESTS.find(x=>x.id===id),s=$('#sess');let left=15,iv;
+s.innerHTML=`<div class="top"><h2>${q.t}</h2><button class="chip" id="x">Exit</button></div><div class="stage" style="background-image:url(${IMG.stage})"><div class="moth" id="sm"></div></div>
+<div class="big" id="tm">0:15</div><div class="tip">${q.tip}<small>Demo timer of 15 seconds. Live sessions run for ${q.s.split(' ')[0]} minutes.</small></div><button class="btn" id="fin">Complete session</button>`;
+s.classList.add('on');play($('#sm'),q.clip);
+const end=()=>{clearInterval(iv);complete(q)};iv=setInterval(()=>{left--;$('#tm').textContent='0:'+String(left).padStart(2,'0');if(left<=0)end()},1000);
+$('#fin').onclick=end;$('#x').onclick=()=>{clearInterval(iv);s.classList.remove('on')}}
+function complete(q){const s=$('#sess'),first=!S.done.includes(q.id),c=Math.round(q.xp/2);
+if(first){S.done.push(q.id);S.xp+=q.xp;S.coins+=c;save()}
+s.innerHTML=`<div class="top"><h2>Quest complete</h2></div><div class="stage" style="background-image:url(${IMG.stage})"><div class="moth" id="sm"></div></div>
+<div class="big">+${first?q.xp:0} XP</div><div class="tip">${first?c+' coins earned.':'This quest has already been counted today.'}</div><button class="btn" id="ok">Return to plan</button>`;
+play($('#sm'),'quest-complete',true);$('#ok').onclick=()=>{s.classList.remove('on');all()}}
+const PEOPLE=[['Maya T.',9840,.9,14],['Daniel R.',8970,.7,22],['Ethan C.',8420,1,3],['Chloe W.',7980,.8,31],['Lucas M.',7530,.6,9],['Noah P.',7210,.95,5]];
+function clubs(){const me=['You',S.xp*14,.5+S.done.length/8,S.done.length*9+8],a=[...PEOPLE,me];
+const k={xp:p=>p[1],part:p=>p[2],imp:p=>p[3]}[S.lb],f={xp:p=>p[1].toLocaleString()+' XP',part:p=>Math.round(p[2]*100)+'% active',imp:p=>'+'+p[3]+'%'}[S.lb];a.sort((x,y)=>k(y)-k(x));
+$('#clubs').innerHTML=`<div class="top"><h2>${S.club}</h2><span class="coins">Daily reset</span></div><small>Raw XP favours the most active members, so the scoring method can be changed below.</small>
+<div class="chips">${[['xp','Raw XP'],['part','Participation'],['imp','Improvement']].map(([k,t])=>`<button class="chip ${S.lb===k?'on':''}" data-k="${k}">${t}</button>`).join('')}</div>
+${a.map((p,i)=>`<div class="pb lb"><span class="n ${p[0]==='You'?'me':''}">${i+1}</span><strong>${p[0]==='You'?S.name+' (you)':p[0]}</strong><span class="s">${f(p)}</span></div>`).join('')}
+<div class="pb card"><h3>Football vs Rugby</h3><div class="bar"><i style="width:${Math.min(100,40+S.done.length*10)}%"></i></div><small>Ends at midnight. All member XP contributes to the total.</small></div>`;
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{S.lb=b.dataset.k;save();clubs()})}
+const ORD=['wings','scarf-back','back-leg','back-arm','body','top','front-leg','ruff','scarf-front','front-arm','head','eyewear'];
+function rig(eq,cls=''){const a=id=>(WD.acc[id]||{layers:{}}).layers,b=WD.base,bt=eq.bottoms,sh=eq.shoes,cm=bt&&sh?WD.combos[bt+'--'+sh]:null;
+ const leg=l=>cm?cm[l]:bt?a(bt)[l]:sh?a(sh)[l]:b[l];
+ const src=ORD.map(k=>k==='wings'?(eq.wings?a(eq.wings).wings:b.wings):k.startsWith('scarf')?(eq.scarf?a(eq.scarf)[k]:null):k.endsWith('-leg')?leg(k):k==='top'?(eq.top?a(eq.top).top:null):k==='head'?(eq.headwear?a(eq.headwear).head:b.head):k==='eyewear'?(eq.eyewear?a(eq.eyewear).eyewear:null):b[k]).filter(Boolean);
+ return `<div class="rig ${cls}" role="img" aria-label="Mochi wearing the selected items">${src.map(s=>`<img src="${s}" alt="">`).join('')}</div>`}
+const SLOTS=[['wings','Wings',180],['headwear','Headwear',120],['top','Tops',160],['scarf','Scarves',100],['bottoms','Bottoms',130],['shoes','Shoes',110],['eyewear','Eyewear',140]];
+const PR=Object.fromEntries(SLOTS.map(s=>[s[0],s[2]])),nm=id=>id.split('-').map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');
+const ACC=Object.entries(WD.acc).map(([id,a])=>({id,slot:a.slot,price:PR[a.slot]}));
+const SETS=WD.outfits.map(o=>{const its=[...o.items];if(o.wings&&o.wings!=='mint')its.push(o.wings+'-wings');const eq={};its.forEach(i=>eq[WD.acc[i].slot]=i);return{id:o.id,eq,price:Math.round(its.reduce((t,i)=>t+PR[WD.acc[i].slot],0)*.8/10)*10}});
+const PERKS=[['Union café, 10% off',300],['Jubilee Sports Centre day pass',450]];
+const SH={mode:'shop',cat:'wings',tr:{},all:null},own=id=>S.owned.includes(id),same=(x,y)=>JSON.stringify(Object.entries(x).sort())===JSON.stringify(Object.entries(y).sort());
+function rewards(){const pe=SH.all||{...S.eq,...SH.tr},previewing=SH.all||Object.keys(SH.tr).length,shop=SH.mode==='shop';
+ const cats=[...SLOTS.map(s=>[s[0],s[1]]),['sets','Sets'],...(shop?[['perks','Perks']]:[])];if(!cats.some(c=>c[0]===SH.cat))SH.cat='wings';
+ const tile=(eq,cap,sub,btns)=>`<div class="pb it"><div class="rb">${rig(eq)}</div><b>${cap}</b><div>${sub}</div><div class="bt">${btns}</div></div>`,B=(a,id,t,c='')=>`<button class="btn sm ${c}" data-a="${a}" data-id="${id}">${t}</button>`;
+ let list='';
+ if(SH.cat==='perks')list=PERKS.map((p,i)=>`<div class="pb it"><div class="rb" style="display:grid;place-items:center;color:#b9822a">${ico(I.coin).replace('24','48').replace('24','48')}</div><b>${p[0]}</b><div>${coin()} ${p[1]}</div><div class="bt">${S.perks.includes(i)?B('x',i,'Owned','sec'):B('perk',i,'Redeem')}</div></div>`).join('');
+ else if(SH.cat==='sets')list=SETS.map(s=>{const all=Object.values(s.eq).every(own),on=same(S.eq,s.eq);if(!shop&&!all)return'';return tile(s.eq,nm(s.id),shop?(all?'Owned':coin()+' '+s.price+' <small>20% off</small>'):on?'Equipped':'Full set',shop?(all?B('seq',s.id,on?'Equipped':'Equip','sec'):B('stry',s.id,'Try','sec')+B('sbuy',s.id,'Buy')):B('seq',s.id,on?'Equipped':'Equip',on?'sec':''))}).join('');
+ else{const its=ACC.filter(x=>x.slot===SH.cat&&(shop||own(x.id)));
+  list=(shop?'':tile({},'Default','Original look',B('none',SH.cat,S.eq[SH.cat]?'Equip':'Equipped',S.eq[SH.cat]?'':'sec')))+its.map(x=>{const on=S.eq[x.slot]===x.id,t=SH.tr[x.slot]===x.id;
+  return tile({[x.slot]:x.id},nm(x.id),shop?(own(x.id)?'Owned':coin()+' '+x.price):on?'Equipped':'Owned',shop?(own(x.id)?B('eq',x.id,on?'Remove':'Equip','sec'):B('try',x.id,t?'Undo':'Try','sec')+B('buy',x.id,'Buy')):B('eq',x.id,on?'Remove':'Equip',on?'sec':''))}).join('')}
+ $('#rewards').innerHTML=`<div class="top"><h2>${shop?'Shop':'Wardrobe'}</h2><span class="coins">${coin()}${S.coins}</span></div>
+ <div class="stage" style="background-image:url(${IMG.stage})">${rig(pe,'bob')}</div>
+ <div class="pv"><small>${previewing?'Preview only. Nothing is saved until you buy it.':shop?'Try items on before you buy.':'Your saved look appears on the home screen.'}</small>${previewing?B('clear','','Clear','sec'):''}</div>
+ <div class="seg"><button class="chip ${shop?'on':''}" data-a="mode" data-id="shop">Shop</button><button class="chip ${shop?'':'on'}" data-a="mode" data-id="wardrobe">Wardrobe</button></div>
+ <div class="chips">${cats.map(c=>`<button class="chip ${SH.cat===c[0]?'on':''}" data-a="cat" data-id="${c[0]}">${c[1]}</button>`).join('')}</div>
+ <div class="grid">${list||'<small>Nothing owned in this category yet. Visit the shop.</small>'}</div>`}
+$('#rewards').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id,pay=(n)=>{if(S.coins<n){toast((n-S.coins)+' more coins required.');return 0}S.coins-=n;return 1};
+ if(a==='mode'){SH.mode=id;SH.tr={};SH.all=null}else if(a==='cat'){SH.cat=id}else if(a==='clear'){SH.tr={};SH.all=null}
+ else if(a==='try'){SH.all=null;const s=WD.acc[id].slot;SH.tr[s]===id?delete SH.tr[s]:SH.tr[s]=id}
+ else if(a==='stry'){SH.tr={};SH.all=SETS.find(s=>s.id===id).eq}
+ else if(a==='buy'){const x=ACC.find(y=>y.id===id);if(!pay(x.price))return;S.owned.push(id);S.eq[x.slot]=id;SH.tr={};SH.all=null;toast(nm(id)+' added to your wardrobe.')}
+ else if(a==='sbuy'){const s=SETS.find(y=>y.id===id);if(!pay(s.price))return;Object.values(s.eq).forEach(i=>own(i)||S.owned.push(i));S.eq={...s.eq};SH.tr={};SH.all=null;toast(nm(id)+' set added to your wardrobe.')}
+ else if(a==='eq'){const s=WD.acc[id].slot;S.eq[s]===id?delete S.eq[s]:S.eq[s]=id;SH.tr={};SH.all=null}
+ else if(a==='none'){delete S.eq[id]}
+ else if(a==='seq'){S.eq={...SETS.find(s=>s.id===id).eq};SH.tr={};SH.all=null}
+ else if(a==='perk'){if(!pay(PERKS[id][1]))return;S.perks.push(+id);toast(PERKS[id][0]+' redeemed.')}
+ else return;save();rewards();home()};
+function badges(){const d=S.done.length;return [['First Steps',d>=1],['Mobility',d>=2],['Full Plan',d>=4],['Campus Circuit',S.circ>=1],['Health Errand',S.errands>=1],['Local Explorer',S.visits.length>=3]]}
+function prog(){const d=S.done.length,B=badges();
+$('#prog').innerHTML=`<div class="top"><h2>${S.name}</h2><span class="coins">LV ${lvl().n}</span></div>
+<div class="grid"><div class="pb it"><h2>${Math.round(d/4*100)}%</h2><small>plan complete</small></div><div class="pb it"><h2>${S.xp}</h2><small>total XP</small></div></div>
+<h3 style="margin:16px 0 10px">Badges</h3><div class="grid">${B.map(([t,o])=>`<div class="pb it" style="${o?'':'opacity:.45'}"><b>${t}</b><small>${o?'Earned':'Locked'}</small></div>`).join('')}</div>
+<div class="pb card" style="margin-top:16px"><small>Detailed health statistics will appear on this page to keep the home screen simple. Kineo Quest does not provide medical diagnosis. Clinical advice remains with your physiotherapist.</small></div>
+<button class="btn sec sm" id="rs" style="margin-top:6px">Reset demo data</button>`;$('#rs').onclick=()=>{try{localStorage.removeItem('kq3')}catch(e){}location.reload()}}
+/* ---------- campus map ---------- */
+const MW=120,MH=150,PX=6,LAT0=50.9353,LON0=-1.3957,R=40;
+const BLD=[['Students’ Union',0,-30,16,9,'#e0a24f'],['Hartley Library',-140,70,15,10,'#c97b63'],['Jubilee Sports',150,150,17,10,'#5f8fa8'],['Health Service',200,-20,11,8,'#7fac9d'],['Nuffield Theatre',-60,-170,14,9,'#8a6fa8'],['Turner Sims',70,-150,11,7,'#b86a7a'],['Interchange',250,-250,10,5,'#7a7a86']];
+const CPS=BLD.slice(0,5).map(b=>({n:b[0],x:b[1],y:b[2]}));
+const gp=(x,y)=>[(x+360)/PX,(450-y)/PX];
+let P={x:0,y:-90,tx:null,ty:null,mv:0,gps:null,demo:0};
+function drawMap(){const cv=$('#mc'),g=cv.getContext('2d');let sd=7;const rnd=()=>{sd=(sd+0x6D2B79F5)|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const occ=new Uint8Array(MW*MH),R_=(x,y,w,h,c,o)=>{g.fillStyle=c;g.fillRect(x|0,y|0,w,h);if(o)for(let j=0;j<h;j++)for(let i=0;i<w;i++){const a=(x|0)+i,b=(y|0)+j;if(a>=0&&b>=0&&a<MW&&b<MH)occ[b*MW+a]=1}};
+R_(0,0,MW,MH,'#8fbf7a');for(let i=0;i<500;i++)R_(rnd()*MW,rnd()*MH,1,1,rnd()<.5?'#7aab6a':'#9fcb88');
+const[px,py]=gp(-170,-100);for(let y=-5;y<=5;y++)for(let x=-8;x<=8;x++)if(x*x/64+y*y/25<=1)R_(px+x,py+y,1,1,Math.abs(x)+Math.abs(y)>9?'#a9d4e6':'#6fb0d0',1);
+R_(0,124,MW,5,'#5d5864',1);R_(0,126,MW,1,'#d9d2a8');R_(109,0,5,MH,'#5d5864',1);R_(111,0,1,MH,'#d9d2a8');R_(14,0,3,MH,'#6f6a78',1);
+const L=(a,b)=>{const[x1,y1]=gp(a.x,a.y),[x2,y2]=gp(b.x,b.y);let x=x1|0;while(x!==(x2|0)){R_(x,y1,1,2,'#e9cfa8',1);x+=x2>x1?1:-1}let y=y1|0;while(y!==(y2|0)){R_(x2,y,2,1,'#e9cfa8',1);y+=y2>y1?1:-1}};
+for(let i=0;i<4;i++)L(CPS[i],CPS[i+1]);L(CPS[0],{x:70,y:-150});L(CPS[0],{x:-20,y:-300});
+BLD.forEach(b=>{const[cx,cy]=gp(b[1],b[2]),w=b[3],h=b[4],x=cx-w/2,y=cy-h/2;R_(x+1,y+1,w,h,'#5d7f55',1);R_(x-1,y-1,w+2,h+2,'#2b1d18',1);R_(x,y,w,h,'#f4e6c8');R_(x,y,w,Math.ceil(h*.55),b[5]);for(let i=1;i<w-1;i+=3)R_(x+i,y+h-3,1,1,'#7fb8d6')});
+for(let n=0;n<160;n++){const x=rnd()*(MW-4)|0,y=rnd()*(MH-4)|0;let ok=1;for(let j=-1;j<4&&ok;j++)for(let i=-1;i<4;i++){const a=x+i,b=y+j;if(a<0||b<0||a>=MW||b>=MH||occ[b*MW+a]){ok=0;break}}
+ if(ok){R_(x,y+3,3,1,'#5d7f55',1);R_(x,y,3,3,'#3f8a4e',1);R_(x+1,y,1,1,'#6fc070');R_(x,y,1,1,'#2f6e40')}}
+R_(0,0,MW,0,'#0000')}
+let MP=null,gw=null,mvI=null;
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+function mapInit(){$('#map').innerHTML=`<div class="top"><h2>Map</h2><span class="coins" id="mxp"></span></div><div class="seg" style="margin-top:0"><button class="chip on" data-v="cv">Campus</button><button class="chip" data-v="nv">Navigate</button></div><div id="cv"><div class="mapw" id="mw"><canvas id="mc" role="img" aria-label="Pixel map of Highfield Campus showing five checkpoints" width="${MW}" height="${MH}"></canvas><div class="ov" id="ov"></div></div>
+<div class="pb card"><div class="row"><h3>Campus Circuit</h3><span id="mcp"></span></div><div class="bar"><i id="mb" style="width:0"></i></div><p style="margin:8px 0 0" id="mnx"></p></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><button class="btn" id="gb">Use GPS</button><button class="btn gold" id="db">Demo route</button></div>
+<small id="gst" style="margin-top:12px">Location sharing is optional and processed on this device only. Without GPS, tap the map to move Mochi. Building positions are approximate.</small></div><div id="nv" hidden></div>`;
+drawMap();const ov=$('#ov'),pc=(x,y)=>{const[a,b]=gp(x,y);return `left:${a/MW*100}%;top:${b/MH*100}%`};
+ov.innerHTML=BLD.map((b,i)=>`<div class="lab" style="left:${gp(b[1],b[2])[0]/MW*100}%;top:${(gp(b[1],b[2])[1]+b[4]/2+1)/MH*100}%">${b[0]}</div>${i<5?`<div class="pin" id="p${i}" style="left:${gp(b[1],b[2])[0]/MW*100}%;top:${(gp(b[1],b[2])[1]-b[4]/2)/MH*100}%">${i+1}</div>`:''}`).join('')+
+`<div class="rd" style="left:2%;top:${125/MH*100}%">UNIVERSITY ROAD</div><div class="rd" style="left:${108/MW*100}%;top:3%;writing-mode:vertical-rl">BURGESS ROAD</div><div class="me2" id="me"></div>`;
+MP=$('#me');document.querySelectorAll('#map [data-v]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#map [data-v]').forEach(x=>x.classList.toggle('on',x===b));$('#cv').hidden=b.dataset.v!=='cv';$('#nv').hidden=b.dataset.v!=='nv';if(b.dataset.v==='nv'&&!NV.ready)navInit()});$('#mw').onclick=e=>{if(P.gps!==null)return toast('GPS is active. Stop GPS to move manually.');const r=$('#mc').getBoundingClientRect();P.demo=0;walk((e.clientX-r.left)/r.width*MW*PX-360,450-(e.clientY-r.top)/r.height*MH*PX)};
+$('#gb').onclick=gps;$('#db').onclick=()=>{if(P.gps!==null)gps();if(S.cp>=CPS.length)S.cp=0;P.demo=1;demoNext();mapUI()};mapUI();place()}
+function mapUI(){const n=S.cp,done=n>=CPS.length,t=CPS[n];$('#mxp').innerHTML=coin()+S.coins;$('#mcp').textContent=n+'/5';$('#mb').style.width=n/5*100+'%';
+CPS.forEach((c,i)=>{const p=$('#p'+i);p.classList.toggle('ok',i<n);p.classList.toggle('next',i===n);p.textContent=i<n?'✓':i+1});
+$('#mnx').innerHTML=done?'Circuit complete. Bonus XP awarded. <button class="btn sm sec" id="again" style="margin-top:8px">Restart circuit</button>':`Next checkpoint: <b>${t.n}</b><br>${Math.round(dist(P,t))} m · approx. ${Math.max(1,Math.round(dist(P,t)/80))} min walk`;
+if(done)$('#again').onclick=()=>{S.cp=0;save();mapUI()}}
+function place(){const[a,b]=gp(P.x,P.y);MP.style.left=a/MW*100+'%';MP.style.top=b/MH*100+'%';MP.style.display=Math.abs(P.x)>360||Math.abs(P.y)>450?'none':'block';
+const m=P.mv?'walk':'idle';if(MP._m!==m){MP._m=m;play(MP,m)}if(typeof navUpdate==='function')navUpdate()}
+function check(){const t=CPS[S.cp];if(!t||dist(P,t)>R)return;S.cp++;S.xp+=50;S.coins+=10;
+if(S.cp>=CPS.length){S.xp+=300;S.coins+=100;S.circ++;toast('Circuit complete. +300 bonus XP.')}else toast(t.n+' reached. +50 XP.');save();mapUI();all(true);if(P.demo&&S.cp<CPS.length)setTimeout(demoNext,900);else P.demo=0}
+function demoNext(){const t=CPS[S.cp];if(t)walk(t.x,t.y)}
+function walk(x,y){P.tx=x;P.ty=y;P.mv=1;clearInterval(mvI);mvI=setInterval(()=>{const d=Math.hypot(P.tx-P.x,P.ty-P.y),s=Math.max(16,Math.min(90,d/30));if(d<=s){P.x=P.tx;P.y=P.ty;P.mv=0;clearInterval(mvI)}else{P.x+=(P.tx-P.x)/d*s;P.y+=(P.ty-P.y)/d*s}place();check();if(!P.mv)mapUI();else mapUI()},100)}
+/* ---------- destination navigation ---------- */
+const PL=[['hf','Highfield Campus','campus','University Road, SO17 1BJ',50.9354,-1.3960],['av','Avenue Campus','campus','Highfield Road, SO17 1BF',50.9257,-1.4005],['bo','Boldrewood Innovation Campus','campus','Burgess Road, SO16 7QF',50.9378,-1.4075],['sg','Southampton General Hospital campus','campus','Tremona Road, SO16 6YD',50.9347,-1.4330],['wf','Waterfront Campus (NOC)','campus','European Way, SO14 3ZH',50.8928,-1.3945],
+['uh','University Health Service','gp','Building 48, Highfield Campus, SO17 1BJ',50.9362,-1.3935],['hh','Highfield Health','gp','38 Highfield Road, SO17 1PJ',50.9296,-1.3948],['sp','Solent GP Portswood','gp','7 Belmont Road, SO17 2GD',50.9238,-1.3865],['wt','Walnut Tree Surgery','gp','357A Burgess Road, SO16 3BD',50.9390,-1.3860],
+['hp','Highfield Pharmacy','pharm','29 University Road, SO17 1TL',50.9380,-1.3948],['bp','Bassett Pharmacy','pharm','19 Burgess Road, SO16 7AP',50.9388,-1.4135],
+['sa','Sainsbury’s Portswood','shop','202-224 Portswood Road, SO17 2LB',50.9215,-1.3845],['te','Tesco Express, Burgess Road','shop','278 Burgess Road, SO16 3BE',50.9393,-1.3935],['sl','Sainsbury’s Local, Burgess Road','shop','218 Burgess Road, SO16 3AY',50.9391,-1.3985],['al','Aldi Bevois Valley','shop','88-96 Bevois Valley Road, SO14 0JZ',50.9115,-1.3940]]
+ .map(([id,n,t,ad,la,lo])=>({id,n,t,ad,x:(lo-LON0)*111320*Math.cos(LAT0*Math.PI/180),y:(la-LAT0)*110574}));
+const TY={campus:['Campus','U','#f4c56b'],gp:['GP','+','#edaf92'],pharm:['Pharmacy','P','#7fac9d'],shop:['Groceries','S','#b8d6bc'],custom:['Dropped pin','×','#ffffff'],web:['Online result','?','#ffffff']};
+const NV={cat:'all',q:'',dest:null,view:'city',start:0,done:false,ready:false,web:[],v:null};let AMP=null;const AW=100,AH=130;
+const fmt=d=>d>=1000?(d/1000).toFixed(1)+' km':Math.round(d)+' m',eta=d=>Math.max(1,Math.round(d*1.25/80)),bearing=(a,b)=>(Math.atan2(b.x-a.x,b.y-a.y)*180/Math.PI+360)%360,
+ card=b=>['north','north-east','east','south-east','south','south-west','west','north-west'][Math.round(b/45)%8];
+const allPl=()=>[...PL,...NV.web,...(NV.dest&&NV.dest.id==='pin'?[NV.dest]:[])];
+function gbtn(m){['#gb','#ngb'].forEach(s=>{const e=$(s);if(e)e.textContent=m})}
+function gstat(m){['#gst','#ngst'].forEach(s=>{const e=$(s);if(e)e.textContent=m})}
+function gps(){if(P.gps!==null){navigator.geolocation.clearWatch(P.gps);P.gps=null;gbtn('Use GPS');gstat('GPS stopped. Tap the map to move manually.');return}
+ if(!navigator.geolocation)return toast('Geolocation is not supported by this browser.');P.demo=0;clearInterval(mvI);P.mv=0;let first=1;
+ P.gps=navigator.geolocation.watchPosition(p=>{const x=(p.coords.longitude-LON0)*111320*Math.cos(LAT0*Math.PI/180),y=(p.coords.latitude-LAT0)*110574,off=Math.hypot(x,y)>600;gbtn('Stop GPS');
+  gstat('GPS active. Accuracy approx. '+Math.round(p.coords.accuracy)+' m.'+(p.coords.accuracy>60?' Signal is weak. An open area may improve it.':'')+(off?' You are '+fmt(Math.hypot(x,y))+' from Highfield, so use the Navigate tab.':''));
+  P.mv=Math.hypot(x-P.x,y-P.y)>2?1:0;P.x=x;P.y=y;place();check();mapUI();if(first&&NV.ready){first=0;if(NV.dest){NV.view='fit';NV.start=dist(P,NV.dest)}navDraw();renderList()}},
+ e=>{P.gps=null;gbtn('Use GPS');gstat(e.code===1?'Location access was declined. Tap the map to move manually.':'Unable to obtain a GPS fix. Tap the map to move manually.')},{enableHighAccuracy:true,maximumAge:3000,timeout:20000})}
+function areaView(){const c=Math.abs(P.x)<4000&&P.y>-6000&&P.y<3000?P:{x:0,y:-90},d=NV.dest;
+ if(NV.view==='local')return{cx:c.x,cy:c.y,w:1600,h:2080};
+ if(NV.view==='fit'&&d){const w=Math.max(900,Math.abs(d.x-c.x)*1.6,Math.abs(d.y-c.y)*1.6/1.3);return{cx:(d.x+c.x)/2,cy:(d.y+c.y)/2,w,h:w*1.3}}
+ return{cx:-700,cy:-2200,w:5200,h:6760}}
+const pct=p=>{const v=NV.v;return[(p.x-(v.cx-v.w/2))/v.w*100,(v.cy+v.h/2-p.y)/v.h*100]};
+function drawArea(){const v=NV.v=areaView(),g=$('#ac').getContext('2d'),s=v.w/AW,X=x=>(x-(v.cx-v.w/2))/s,Y=y=>(v.cy+v.h/2-y)/s;let sd=11;
+ const rnd=()=>{sd=(sd+0x6D2B79F5)|0;let q=Math.imul(sd^sd>>>15,1|sd);q=q+Math.imul(q^q>>>7,61|q)^q;return((q^q>>>14)>>>0)/4294967296},R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)};
+ R(0,0,AW,AH,'#8fbf7a');for(let i=0;i<420;i++)R(rnd()*AW,rnd()*AH,1,1,rnd()<.5?'#7aab6a':'#9fcb88');
+ for(let i=0;i<46;i++){const x=rnd()*AW|0,y=rnd()*AH|0;R(x,y+2,2,1,'#5d7f55');R(x,y,2,2,'#3f8a4e');R(x,y,1,1,'#6fc070')}
+ const wy=Math.round(Y(-4850));if(wy<AH){for(let y=Math.max(0,wy);y<AH;y++)for(let x=0;x<AW;x++)R(x,y,1,1,(x+y)%7===0?'#a9d4e6':'#6fb0d0');R(0,Math.max(0,wy)-1,AW,1,'#e9cfa8')}
+ const line=(a,b,c,st=1,w=2)=>{const x1=X(a.x),y1=Y(a.y),x2=X(b.x),y2=Y(b.y),n=Math.max(1,Math.ceil(Math.hypot(x2-x1,y2-y1)));for(let i=0;i<=n;i+=st)R(x1+(x2-x1)*i/n,y1+(y2-y1)*i/n,w,w,c)};
+ ['bp','bo','sl','te','wt'].map(i=>PL.find(p=>p.id===i)).sort((a,b)=>a.x-b.x).reduce((p,q)=>{line(p,q,'#5d5864');return q});
+ if(NV.dest)line(P,NV.dest,'#f4c56b',3)}
+function drawPins(){const v=NV.v,d=NV.dest,list=allPl().filter(p=>p.t==='web'||p.t==='custom'||NV.cat==='all'||p.t===NV.cat);
+ $('#aov').innerHTML=list.map(p=>{const[l,t]=pct(p);if(l<0||l>100||t<0||t>100)return'';const sel=d&&d.id===p.id;return`<button class="ap ${sel?'sel':''}" style="left:${l}%;top:${t}%;background:${TY[p.t][2]}" data-p="${p.id}" aria-label="${p.n}">${TY[p.t][1]}</button>`+(sel?`<div class="lab" style="left:${l}%;top:${t+1}%">${p.n}</div>`:'')}).join('')+'<div class="me2" id="ame"></div>';
+ AMP=$('#ame');navUpdate()}
+const navDraw=()=>{drawArea();drawPins()};
+function navUpdate(){if(!NV.ready||!NV.v)return;const d=NV.dest;
+ if(AMP){const[l,t]=pct(P),vis=l>=0&&l<=100&&t>=0&&t<=100;AMP.style.display=vis?'block':'none';AMP.style.left=l+'%';AMP.style.top=t+'%';const m=P.mv?'walk':'idle';if(AMP._m!==m){AMP._m=m;play(AMP,m)}}
+ if(!d||!$('#na'))return;const r=dist(P,d),b=bearing(P,d);$('#nd').textContent=fmt(r);$('#ne').textContent=r<=75?'You are at the destination':'About '+eta(r)+' min on foot, head '+card(b);$('#na').style.transform=`rotate(${b}deg)`;
+ if(r<=75&&!NV.done&&NV.start>75)arrive()}
+function arrive(m){const d=NV.dest;if(!d||NV.done)return;if(m&&dist(P,d)>250)return toast('You are still '+fmt(dist(P,d))+' away.');NV.done=true;
+ const xp=Math.min(150,Math.max(30,Math.round(NV.start/12))),c=Math.round(xp/3);S.xp+=xp;S.coins+=c;if(d.t!=='custom'&&d.t!=='web'&&!S.visits.includes(d.id))S.visits.push(d.id);if(d.t==='gp'||d.t==='pharm')S.errands++;
+ save();toast('Arrived at '+d.n+'. +'+xp+' Health XP and '+c+' coins.');all(true);mapUI()}
+function setDest(p){NV.dest=p;NV.view='fit';NV.start=dist(P,p);NV.done=false;navDraw();guide();renderList();chipsR()}
+function guide(){const d=NV.dest,g=$('#ng');if(!d){g.innerHTML='<div class="pb card"><small>Choose a place from the list or tap the map to drop a pin. Walks to a destination count towards your Health XP.</small></div>';return}
+ const q=d.ad?encodeURIComponent(d.n+', '+d.ad+', Southampton'):(LAT0+d.y/110574).toFixed(5)+','+(LON0+d.x/(111320*Math.cos(LAT0*Math.PI/180))).toFixed(5);
+ g.innerHTML=`<div class="pb card"><div class="row"><h3>${d.n}</h3><span class="pill" style="background:${TY[d.t][2]}">${TY[d.t][0]}</span></div><small>${d.ad||'Custom location'}</small>
+ <div class="navr"><span class="arw" id="na">${ico(I.arrow).replace('24','40').replace('24','40')}</span><div><b id="nd" style="font:700 22px Silkscreen,monospace"></b><br><span id="ne"></span></div></div>
+ <div class="bt"><button class="btn sm" id="ngb">${P.gps!==null?'Stop GPS':'Use GPS'}</button><button class="btn sm gold" id="nsim">Simulate walk</button></div>
+ <div class="bt"><a class="btn sm sec" href="https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${q}" target="_blank" rel="noopener noreferrer">Open in Maps</a><button class="btn sm sec" id="nar">I’ve arrived</button></div>
+ <button class="chip" id="ncl" style="margin-top:12px">Clear destination</button><small id="ngst" style="margin-top:10px"></small></div>`;
+ $('#ngb').onclick=gps;$('#nsim').onclick=()=>{if(P.gps!==null)gps();P.demo=0;walk(d.x,d.y)};$('#nar').onclick=()=>arrive(1);$('#ncl').onclick=()=>{NV.dest=null;NV.view='city';navDraw();guide();renderList();chipsR()};navUpdate()}
+function renderList(){const q=NV.q.trim().toLowerCase();
+ const L=[...PL,...NV.web].filter(p=>p.t==='web'||((NV.cat==='all'||p.t===NV.cat)&&(!q||(p.n+' '+p.ad+' '+TY[p.t][0]).toLowerCase().includes(q)))).map(p=>({p,d:dist(P,p)})).sort((a,b)=>a.d-b.d).slice(0,6);
+ $('#nl').innerHTML=(L.length?L.map(({p,d})=>`<button class="pb card q" data-p="${p.id}"><span class="ty" style="background:${TY[p.t][2]}">${TY[p.t][1]}</span><span><strong>${p.n}</strong><small>${p.ad}</small></span><span class="s">${fmt(d)}</span></button>`).join(''):`<div class="pb card"><small>No saved place matches that search.</small>${q.length>2?'<button id="web" class="btn sm sec" style="margin-top:10px">Search online</button>':''}</div>`)+`<small>Distances are measured from ${P.gps!==null?'your GPS position':'the Highfield start point'}.</small>`;
+ const w=$('#web');if(w)w.onclick=webSearch}
+async function webSearch(){const el=$('#nl');el.innerHTML='<small>Searching…</small>';try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=gb&limit=5&viewbox=-1.60,51.02,-1.25,50.85&bounded=1&q='+encodeURIComponent(NV.q)),j=await r.json();
+ NV.web=j.map((o,i)=>({id:'w'+i,n:o.name||o.display_name.split(',')[0],t:'web',ad:o.display_name.split(',').slice(1,3).join(',').trim(),x:(+o.lon-LON0)*111320*Math.cos(LAT0*Math.PI/180),y:(+o.lat-LAT0)*110574}));if(!NV.web.length)throw 0;renderList();drawPins()}
+ catch(e){el.innerHTML='<div class="pb card"><small>Online search is not available here. Drop a pin on the map instead.</small></div>'}}
+const CATS=[['all','All'],['campus','Campuses'],['gp','GP'],['pharm','Pharmacy'],['shop','Groceries']],ZOOMS=[['city','Whole area'],['local','Local'],['fit','Fit route']];
+function chipsR(){if(NV.view==='fit'&&!NV.dest)NV.view='city';$('#nc').innerHTML=CATS.map(c=>`<button class="chip ${NV.cat===c[0]?'on':''}" data-nc="${c[0]}">${c[1]}</button>`).join('');$('#nz').innerHTML=ZOOMS.filter(z=>z[0]!=='fit'||NV.dest).map(c=>`<button class="chip ${NV.view===c[0]?'on':''}" data-nz="${c[0]}">${c[1]}</button>`).join('')}
+function navInit(){NV.ready=true;$('#nv').innerHTML=`<input id="nq" type="search" placeholder="Search a place or a type of place" aria-label="Search destinations" autocomplete="off" style="margin:0 0 12px"><div class="chips" id="nc" style="margin-top:0"></div>
+ <div class="mapw" id="am"><canvas id="ac" width="${AW}" height="${AH}" role="img" aria-label="Schematic pixel map of the university area"></canvas><div class="ov" id="aov"></div></div><div class="chips" id="nz" style="margin-top:0"></div><div id="ng"></div><div id="nl"></div>
+ <small>Pins use approximate coordinates and the map is a schematic. Open in Maps uses the street address for turn-by-turn directions. Check opening hours and whether a GP is accepting new patients with the provider.</small>`;
+ const pick=e=>{const b=e.target.closest('[data-p]');if(b){const p=allPl().find(x=>x.id===b.dataset.p);if(p)setDest(p);return true}};
+ $('#nq').oninput=e=>{NV.q=e.target.value;renderList()};
+ $('#nv').onclick=e=>{const c=e.target.closest('[data-nc]'),z=e.target.closest('[data-nz]');if(c){NV.cat=c.dataset.nc;chipsR();renderList();drawPins()}else if(z){NV.view=z.dataset.nz;chipsR();navDraw()}else if(e.target.closest('#nl')){pick(e)}else if(e.target.closest('#am')){if(pick(e))return;const r=$('#ac').getBoundingClientRect(),v=NV.v;setDest({id:'pin',n:'Dropped pin',t:'custom',ad:'',x:v.cx-v.w/2+(e.clientX-r.left)/r.width*v.w,y:v.cy+v.h/2-(e.clientY-r.top)/r.height*v.h})}};
+ chipsR();navDraw();guide();renderList()}
+/* ---------- onboarding ---------- */
+const OB=[['Which activities do you prefer?',['Walking','Team sport','Gym training','Stretching & mobility'],'pref'],['How much guidance would you like?',['Light suggestions','Physiotherapist-led plan'],'support'],['Would you like to join a club challenge?',['Football Society','Running Club','Not at the moment'],'club']];let st=-1;
+function ob(){const o=$('#ob');if(st<0){o.innerHTML=`<img src="${IMG.mark}" alt="" width="64" height="64"><h2 style="margin-top:10px">Welcome to Kineo Quest</h2><p>A short set-up lets Mochi tailor your quests. What should we call you?</p><input id="nm" maxlength="14" placeholder="First name" aria-label="First name"><button class="btn" id="go">Continue</button>`;$('#go').onclick=()=>{S.name=$('#nm').value.trim()||'Alex';st=0;ob()};return}
+const[q,os,k]=OB[st];o.innerHTML=`<h2>${q}</h2><small style="margin:6px 0 16px">Question ${st+1} of 3. Kineo Quest does not diagnose medical conditions.</small>${os.map(x=>`<button class="btn sec opt" data-v="${x}">${x}</button>`).join('')}`;
+document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{S[k]=b.dataset.v==='Not at the moment'?'Highfield Open':b.dataset.v;if(++st<3)ob();else{save();o.classList.add('off');all()}})}
+function all(skipMap){home();clubs();rewards();prog();if(!skipMap&&!MP)mapInit()}
+if(!$('#ob').classList.contains('off'))ob();
+all();if(!MP)mapInit();
+</script></body></html>
